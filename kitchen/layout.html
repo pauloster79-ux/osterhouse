@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selwood Crescent — Kitchen Layout (Phase 1)</title>
+<style>
+  :root{
+    --ink:#2a2a2a; --muted:#6b6b6b; --line:#d9d4c8; --paper:#faf8f3;
+    --base:#e8d5b0; --base-stroke:#b89968;
+    --tall:#d2b483; --tall-stroke:#a3823f;
+    --break:#dcc89c; --break-stroke:#9c8038;
+    --appliance:#c7ccd1; --appliance-stroke:#7f878d;
+    --window:#7fb4dd; --island:#f3ecdd; --accent:#c0392b; --ok:#3f7d3f; --dim:#666;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  header{padding:26px 32px 8px}
+  header h1{margin:0 0 4px;font-size:22px;font-weight:650}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .tabs{display:flex;gap:4px;padding:10px 32px 0;border-bottom:1px solid var(--line)}
+  .tab-btn{appearance:none;border:1px solid var(--line);border-bottom:none;background:#f0ece2;color:var(--muted);
+    padding:9px 20px;font:inherit;font-size:14px;font-weight:600;border-radius:8px 8px 0 0;cursor:pointer;margin-bottom:-1px}
+  .tab-btn.active{background:#fff;color:var(--ink)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  .bom-wrap{padding:14px 32px 44px}
+  .bom{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+  .bom caption{caption-side:top;text-align:left;font-weight:650;font-size:15px;margin:24px 0 8px;color:var(--ink)}
+  .bom th,.bom td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .bom th{background:#f4f1ea;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;color:var(--muted)}
+  .bom td.num{text-align:right;white-space:nowrap}
+  .bom tr.sub td{font-weight:700;background:#f7f4ee}
+  .bom tr.grand td{font-weight:700;background:#eef5ec;font-size:14.5px;color:#234a20}
+  .bom-note{font-size:13px;color:#7a5a1e;background:#fdf3e7;border:1px solid #efd9b8;border-radius:8px;padding:11px 15px;margin:4px 0 8px}
+  .banner{margin:14px 32px;padding:12px 16px;border-radius:10px;background:#eef5ec;border:1px solid #cfe3c9;font-size:13.5px;color:#2f5a2c}
+  .banner strong{color:#234a20}
+  .views{padding:6px 32px 8px}
+  .view{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px 18px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .view h2{margin:2px 0 4px;font-size:16px}
+  .view p.sub{margin:0 0 10px;color:var(--muted);font-size:13px}
+  .view svg{width:100%;height:auto;display:block}
+  .grid{display:flex;flex-wrap:wrap;gap:22px;padding:0 32px 40px;align-items:flex-start}
+  .card{flex:1 1 300px;min-width:280px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+  .card h2{margin:0 0 10px;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+  .rec{border-left:3px solid var(--ok)}.rec h2{color:var(--ok)}
+  .legend ul{margin:0;padding:0}
+  .legend li{list-style:none;display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+  .sw{width:22px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.25);flex:0 0 auto}
+  ul.tight{margin:8px 0 0;padding-left:18px}ul.tight li{margin:6px 0;font-size:13.5px}
+  .flag{background:#fdf3e7;border:1px solid #efd9b8;border-radius:8px;padding:10px 12px;font-size:13px;color:#7a5a1e;margin-top:10px}
+  footer{padding:0 32px 36px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Selwood Crescent — Kitchen Layout</h1>
+  <p>Phase 1 · plan · elevations · 3D · drawer layout with contents &amp; widths · to approximate scale (mm) · not for fabrication</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="layout">Layout</button>
+  <button class="tab-btn" data-tab="materials">Materials &amp; costs</button>
+</div>
+
+<div id="tab-layout" class="tab-panel active">
+<div class="banner">
+  <strong>Garden run:</strong> oven tower (2 ovens, eye-level) · hob/pans · sink · dishwasher · crockery × 2 · corner.
+  <strong>Tall bank:</strong> breakfast bar · fridge · larder.
+  <strong>Bespoke build = widths are tunable.</strong> To confirm: left-wall door position · right-wall length · room depth.
+</div>
+
+<div class="views">
+
+  <!-- ============ PLAN ============ -->
+  <div class="view">
+    <h2>Plan view — with unit widths &amp; contents</h2>
+    <p class="sub">Oven tower at the far left against the side wall. Widths dimensioned below each unit; contents labelled in each.</p>
+    <svg viewBox="-1150 -1300 7350 5900" role="img" aria-label="Kitchen plan">
+      <text x="2605" y="-1030" text-anchor="middle" font-size="160" font-weight="700" fill="#4a7a3a">&#8593; GARDEN</text>
+      <rect x="-150" y="-150" width="5510" height="150" fill="#3a3a3a"/>
+      <rect x="5210" y="-150" width="150" height="3700" fill="#3a3a3a"/>
+      <rect x="-150" y="-150" width="150" height="2400" fill="#3a3a3a"/>
+      <rect x="900" y="-150" width="2500" height="150" fill="var(--window)"/>
+      <line x1="900" y1="-75" x2="3400" y2="-75" stroke="#fff" stroke-width="18"/>
+      <text x="2150" y="-250" text-anchor="middle" font-size="120" fill="#2f6ea0" font-weight="600">W0-01 — garden window</text>
+
+      <!-- oven tower (full height) -->
+      <rect x="0" y="0" width="600" height="600" fill="var(--appliance)" stroke="var(--appliance-stroke)" stroke-width="12"/>
+      <text x="300" y="270" text-anchor="middle" font-size="92" fill="#3f474d" font-weight="700">OVEN</text>
+      <text x="300" y="380" text-anchor="middle" font-size="92" fill="#3f474d" font-weight="700">TOWER</text>
+      <text x="300" y="480" text-anchor="middle" font-size="74" fill="#3f474d">2 ovens</text>
+
+      <!-- base run 600-4600 -->
+      <rect x="600" y="0" width="4000" height="600" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="12"/>
+      <g stroke="var(--base-stroke)" stroke-width="8">
+        <line x1="1400" y1="0" x2="1400" y2="600"/><line x1="2200" y1="0" x2="2200" y2="600"/>
+        <line x1="2800" y1="0" x2="2800" y2="600"/><line x1="3400" y1="0" x2="3400" y2="600"/>
+        <line x1="4000" y1="0" x2="4000" y2="600"/>
+      </g>
+      <line x1="600" y1="600" x2="4600" y2="600" stroke="#8a8a8a" stroke-width="16"/>
+
+      <!-- hob -->
+      <g fill="#fff" stroke="var(--appliance-stroke)" stroke-width="10">
+        <circle cx="880" cy="200" r="86"/><circle cx="1120" cy="200" r="86"/>
+        <circle cx="880" cy="400" r="86"/><circle cx="1120" cy="400" r="86"/>
+      </g>
+      <text x="1000" y="555" text-anchor="middle" font-size="78" fill="#555">hob · pans below</text>
+      <rect x="1550" y="150" width="500" height="300" rx="28" fill="#fff" stroke="var(--appliance-stroke)" stroke-width="10"/>
+      <circle cx="1800" cy="130" r="36" fill="#fff" stroke="var(--appliance-stroke)" stroke-width="10"/>
+      <text x="1800" y="560" text-anchor="middle" font-size="86" fill="#555">sink</text>
+      <rect x="2240" y="60" width="520" height="480" fill="var(--appliance)" stroke="var(--appliance-stroke)" stroke-width="10"/>
+      <text x="2500" y="320" text-anchor="middle" font-size="92" fill="#3f474d" font-weight="700">D/W</text>
+      <text x="3100" y="270" text-anchor="middle" font-size="78" fill="#7a5a1e">cutlery</text>
+      <text x="3100" y="370" text-anchor="middle" font-size="78" fill="#7a5a1e">cups · glasses</text>
+      <text x="3700" y="270" text-anchor="middle" font-size="78" fill="#7a5a1e">plates</text>
+      <text x="3700" y="370" text-anchor="middle" font-size="78" fill="#7a5a1e">bowls · serving</text>
+      <text x="4300" y="320" text-anchor="middle" font-size="78" fill="#7a5a1e">corner</text>
+
+      <!-- blind corner -->
+      <rect x="4610" y="0" width="600" height="600" fill="#efe4cf" stroke="var(--base-stroke)" stroke-width="10" stroke-dasharray="40 28"/>
+      <text x="4910" y="330" text-anchor="middle" font-size="84" fill="#9a7d3a">blind</text>
+
+      <!-- width dimensions under base run -->
+      <g stroke="var(--dim)" stroke-width="5" fill="var(--dim)">
+        <line x1="0" y1="760" x2="4600" y2="760"/>
+        <line x1="0" y1="720" x2="0" y2="800"/><line x1="600" y1="720" x2="600" y2="800"/>
+        <line x1="1400" y1="720" x2="1400" y2="800"/><line x1="2200" y1="720" x2="2200" y2="800"/>
+        <line x1="2800" y1="720" x2="2800" y2="800"/><line x1="3400" y1="720" x2="3400" y2="800"/>
+        <line x1="4000" y1="720" x2="4000" y2="800"/><line x1="4600" y1="720" x2="4600" y2="800"/>
+      </g>
+      <g font-size="80" fill="#555" text-anchor="middle" font-weight="600">
+        <text x="300" y="920">600</text><text x="1000" y="920">800</text><text x="1800" y="920">800</text>
+        <text x="2500" y="920">600</text><text x="3100" y="920">600</text><text x="3700" y="920">600</text><text x="4300" y="920">600</text>
+      </g>
+
+      <!-- TALL BANK -->
+      <rect x="4610" y="600" width="600" height="1000" fill="var(--break)" stroke="var(--break-stroke)" stroke-width="12"/>
+      <text x="4910" y="1080" text-anchor="middle" font-size="92" fill="#6f561f" font-weight="700">BREAKFAST</text>
+      <text x="4910" y="1190" text-anchor="middle" font-size="92" fill="#6f561f" font-weight="700">BAR</text>
+      <text x="4910" y="1300" text-anchor="middle" font-size="72" fill="#6f561f">1000</text>
+      <rect x="4610" y="1600" width="600" height="950" fill="var(--appliance)" stroke="var(--appliance-stroke)" stroke-width="12"/>
+      <text x="4910" y="2010" text-anchor="middle" font-size="96" fill="#3f474d" font-weight="700">FRIDGE</text>
+      <text x="4910" y="2120" text-anchor="middle" font-size="72" fill="#3f474d">950</text>
+      <rect x="4480" y="1600" width="130" height="950" fill="none" stroke="var(--accent)" stroke-width="9" stroke-dasharray="34 24"/>
+      <text x="4400" y="2080" text-anchor="middle" font-size="72" fill="var(--accent)" transform="rotate(90 4400 2080)">730 deep · 130 proud</text>
+      <rect x="4610" y="2550" width="600" height="1000" fill="var(--tall)" stroke="var(--tall-stroke)" stroke-width="12"/>
+      <text x="4910" y="3030" text-anchor="middle" font-size="96" fill="#7a5e2a" font-weight="700">LARDER</text>
+      <text x="4910" y="3140" text-anchor="middle" font-size="72" fill="#7a5e2a">1000</text>
+
+      <!-- island -->
+      <rect x="1300" y="1700" width="1600" height="1000" rx="24" fill="var(--island)" stroke="#9a9a9a" stroke-width="12" stroke-dasharray="55 35"/>
+      <text x="2100" y="2170" text-anchor="middle" font-size="120" fill="#7a7a6a" font-weight="600">Island</text>
+      <text x="2100" y="2310" text-anchor="middle" font-size="96" fill="#9a9a9a">general storage · size TBC</text>
+
+      <!-- overall dims -->
+      <g stroke="var(--dim)" stroke-width="6" fill="var(--dim)">
+        <line x1="0" y1="-560" x2="5210" y2="-560"/><line x1="0" y1="-620" x2="0" y2="-500"/><line x1="5210" y1="-620" x2="5210" y2="-500"/>
+      </g>
+      <text x="2605" y="-600" text-anchor="middle" font-size="135" font-weight="600" fill="#333" style="paint-order:stroke;stroke:#fff;stroke-width:40px">5210</text>
+      <g stroke="var(--dim)" stroke-width="6" fill="var(--dim)">
+        <line x1="5760" y1="0" x2="5760" y2="3550"/><line x1="5700" y1="0" x2="5820" y2="0"/><line x1="5700" y1="3550" x2="5820" y2="3550"/>
+      </g>
+      <text x="5910" y="1775" text-anchor="middle" font-size="130" font-weight="600" fill="#333" transform="rotate(90 5910 1775)" style="paint-order:stroke;stroke:#fff;stroke-width:40px">~3550</text>
+    </svg>
+  </div>
+
+  <!-- ============ MAIN-RUN DRAWER LAYOUT ============ -->
+  <div class="view">
+    <h2>Garden run — drawer layout (contents &amp; widths)</h2>
+    <p class="sub">Every front labelled with what goes in it; each unit's width dimensioned beneath. Steel = appliances.</p>
+    <svg viewBox="-550 -750 6400 3850" role="img" aria-label="Garden run drawer layout">
+      <line x1="0" y1="0" x2="5210" y2="0" stroke="#3a3a3a" stroke-width="14"/>
+      <line x1="0" y1="2400" x2="5210" y2="2400" stroke="#3a3a3a" stroke-width="14"/>
+      <text x="2605" y="-160" text-anchor="middle" font-size="115" fill="#777">CEILING 2400</text>
+      <rect x="600" y="1500" width="4000" height="30" fill="#9a9a9a"/>
+      <rect x="620" y="2250" width="3960" height="150" fill="#cdbf9e"/>
+
+      <!-- OVEN TOWER 0-600 full height -->
+      <rect x="0" y="0" width="600" height="2400" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="9"/>
+      <rect x="20" y="2250" width="560" height="150" fill="#cdbf9e"/>
+      <rect x="40" y="0" width="520" height="610" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="7"/>
+      <text x="300" y="320" text-anchor="middle" font-size="64" fill="#8a7a55">tall storage</text>
+      <rect x="40" y="610" width="520" height="595" fill="var(--appliance)" stroke="var(--appliance-stroke)" stroke-width="8"/>
+      <line x1="60" y1="670" x2="540" y2="670" stroke="var(--appliance-stroke)" stroke-width="7"/>
+      <text x="300" y="940" text-anchor="middle" font-size="80" fill="#3f474d" font-weight="700">OVEN</text>
+      <rect x="40" y="1205" width="520" height="595" fill="var(--appliance)" stroke="var(--appliance-stroke)" stroke-width="8"/>
+      <line x1="60" y1="1265" x2="540" y2="1265" stroke="var(--appliance-stroke)" stroke-width="7"/>
+      <text x="300" y="1535" text-anchor="middle" font-size="80" fill="#3f474d" font-weight="700">OVEN</text>
+      <line x1="40" y1="2030" x2="560" y2="2030" stroke="var(--base-stroke)" stroke-width="7"/>
+      <text x="300" y="2170" text-anchor="middle" font-size="62" fill="#8a7a55">drawer</text>
+
+      <!-- HOB / PANS 600-1400 -->
+      <rect x="600" y="1530" width="800" height="720" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="9"/>
+      <rect x="650" y="1465" width="700" height="45" fill="var(--appliance)"/>
+      <g fill="#fff" stroke="var(--appliance-stroke)" stroke-width="6"><circle cx="800" cy="1487" r="32"/><circle cx="960" cy="1487" r="32"/><circle cx="1120" cy="1487" r="32"/><circle cx="1280" cy="1487" r="32"/></g>
+      <text x="1000" y="1432" text-anchor="middle" font-size="70" fill="#555">hob</text>
+      <line x1="600" y1="1670" x2="1400" y2="1670" stroke="var(--base-stroke)" stroke-width="7"/>
+      <line x1="600" y1="1960" x2="1400" y2="1960" stroke="var(--base-stroke)" stroke-width="7"/>
+      <text x="1000" y="1615" text-anchor="middle" font-size="64" fill="#8a7a55">lids · utensils</text>
+      <text x="1000" y="1825" text-anchor="middle" font-size="66" fill="#8a7a55">pans</text>
+      <text x="1000" y="2120" text-anchor="middle" font-size="66" fill="#8a7a55">pans</text>
+
+      <!-- SINK 1400-2200 -->
+      <rect x="1400" y="1530" width="800" height="720" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="9"/>
+      <rect x="1550" y="1420" width="500" height="90" rx="14" fill="#fff" stroke="var(--appliance-stroke)" stroke-width="8"/>
+      <circle cx="1800" cy="1405" r="24" fill="#fff" stroke="var(--appliance-stroke)" stroke-width="8"/>
+      <text x="1800" y="1388" text-anchor="middle" font-size="66" fill="#555">sink</text>
+      <line x1="1400" y1="1670" x2="2200" y2="1670" stroke="var(--base-stroke)" stroke-width="7"/>
+      <text x="1800" y="1615" text-anchor="middle" font-size="62" fill="#8a7a55">false front</text>
+      <text x="1800" y="1990" text-anchor="middle" font-size="66" fill="#8a7a55">bin · recycling</text>
+      <text x="1800" y="2090" text-anchor="middle" font-size="62" fill="#8a7a55">(doors)</text>
+
+      <!-- DISHWASHER 2200-2800 -->
+      <rect x="2200" y="1530" width="600" height="720" fill="var(--appliance)" stroke="var(--appliance-stroke)" stroke-width="9"/>
+      <line x1="2220" y1="1600" x2="2780" y2="1600" stroke="var(--appliance-stroke)" stroke-width="7"/>
+      <text x="2500" y="1920" text-anchor="middle" font-size="72" fill="#3f474d" font-weight="700">DISHWASHER</text>
+
+      <!-- CROCKERY A 2800-3400 -->
+      <rect x="2800" y="1530" width="600" height="720" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="9"/>
+      <line x1="2800" y1="1670" x2="3400" y2="1670" stroke="var(--base-stroke)" stroke-width="7"/>
+      <line x1="2800" y1="1960" x2="3400" y2="1960" stroke="var(--base-stroke)" stroke-width="7"/>
+      <text x="3100" y="1615" text-anchor="middle" font-size="62" fill="#8a7a55">cutlery</text>
+      <text x="3100" y="1825" text-anchor="middle" font-size="66" fill="#8a7a55">cups</text>
+      <text x="3100" y="2120" text-anchor="middle" font-size="66" fill="#8a7a55">glasses</text>
+
+      <!-- CROCKERY B 3400-4000 -->
+      <rect x="3400" y="1530" width="600" height="720" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="9"/>
+      <line x1="3400" y1="1670" x2="4000" y2="1670" stroke="var(--base-stroke)" stroke-width="7"/>
+      <line x1="3400" y1="1900" x2="4000" y2="1900" stroke="var(--base-stroke)" stroke-width="7"/>
+      <text x="3700" y="1615" text-anchor="middle" font-size="62" fill="#8a7a55">bowls</text>
+      <text x="3700" y="1805" text-anchor="middle" font-size="66" fill="#8a7a55">plates</text>
+      <text x="3700" y="2090" text-anchor="middle" font-size="66" fill="#8a7a55">plates · serving</text>
+
+      <!-- CORNER 4000-4600 -->
+      <rect x="4000" y="1530" width="600" height="720" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="9"/>
+      <text x="4300" y="1900" text-anchor="middle" font-size="66" fill="#8a7a55">corner</text>
+      <text x="4300" y="1990" text-anchor="middle" font-size="66" fill="#8a7a55">pull-out</text>
+
+      <!-- tall bank end -->
+      <rect x="4610" y="0" width="600" height="2400" fill="var(--tall)" stroke="var(--tall-stroke)" stroke-width="12"/>
+      <text x="4910" y="1200" text-anchor="middle" font-size="88" fill="#7a5e2a" font-weight="600" transform="rotate(90 4910 1200)">tall bank &#8594;</text>
+
+      <!-- window -->
+      <rect x="900" y="300" width="2500" height="1080" fill="#eaf3fb" stroke="#2f6ea0" stroke-width="14"/>
+      <line x1="1733" y1="300" x2="1733" y2="1380" stroke="#7fb4dd" stroke-width="8"/>
+      <line x1="2566" y1="300" x2="2566" y2="1380" stroke="#7fb4dd" stroke-width="8"/>
+      <text x="2150" y="870" text-anchor="middle" font-size="105" fill="#2f6ea0" font-weight="600">W0-01</text>
+
+      <!-- width dimension strip -->
+      <g stroke="var(--dim)" stroke-width="5" fill="var(--dim)">
+        <line x1="0" y1="2520" x2="4600" y2="2520"/>
+        <line x1="0" y1="2480" x2="0" y2="2560"/><line x1="600" y1="2480" x2="600" y2="2560"/>
+        <line x1="1400" y1="2480" x2="1400" y2="2560"/><line x1="2200" y1="2480" x2="2200" y2="2560"/>
+        <line x1="2800" y1="2480" x2="2800" y2="2560"/><line x1="3400" y1="2480" x2="3400" y2="2560"/>
+        <line x1="4000" y1="2480" x2="4000" y2="2560"/><line x1="4600" y1="2480" x2="4600" y2="2560"/>
+      </g>
+      <g font-size="78" fill="#555" text-anchor="middle" font-weight="600">
+        <text x="300" y="2640">600</text><text x="1000" y="2640">800</text><text x="1800" y="2640">800</text>
+        <text x="2500" y="2640">600</text><text x="3100" y="2640">600</text><text x="3700" y="2640">600</text><text x="4300" y="2640">600</text>
+      </g>
+      <text x="300" y="2760" text-anchor="middle" font-size="62" fill="#999">tower</text>
+
+      <!-- height dim & overall -->
+      <g stroke="var(--dim)" stroke-width="6" fill="var(--dim)">
+        <line x1="-300" y1="0" x2="-300" y2="2400"/><line x1="-350" y1="0" x2="-250" y2="0"/><line x1="-350" y1="2400" x2="-250" y2="2400"/>
+      </g>
+      <text x="-430" y="1200" text-anchor="middle" font-size="125" font-weight="600" fill="#333" transform="rotate(-90 -430 1200)">2400</text>
+      <text x="4690" y="1480" font-size="78" fill="#999">900</text>
+      <g stroke="var(--dim)" stroke-width="6" fill="var(--dim)">
+        <line x1="0" y1="2900" x2="5210" y2="2900"/><line x1="0" y1="2840" x2="0" y2="2960"/><line x1="5210" y1="2840" x2="5210" y2="2960"/>
+      </g>
+      <text x="2605" y="3040" text-anchor="middle" font-size="125" font-weight="600" fill="#333">5210</text>
+    </svg>
+  </div>
+
+  <!-- ============ RIGHT-WALL ELEVATION ============ -->
+  <div class="view">
+    <h2>Right wall — elevation (the tall bank)</h2>
+    <p class="sub">Breakfast bar (open) with drawers below · fridge · larder. Unit widths dimensioned beneath.</p>
+    <svg viewBox="-500 -650 4550 3550" role="img" aria-label="Right wall elevation">
+      <line x1="0" y1="0" x2="3550" y2="0" stroke="#3a3a3a" stroke-width="14"/>
+      <line x1="0" y1="2400" x2="3550" y2="2400" stroke="#3a3a3a" stroke-width="14"/>
+      <text x="1775" y="-130" text-anchor="middle" font-size="120" fill="#777">CEILING 2400</text>
+      <line x1="0" y1="1500" x2="3550" y2="1500" stroke="#bbb" stroke-width="6" stroke-dasharray="40 30"/>
+      <text x="3610" y="1520" font-size="92" fill="#999">900</text>
+
+      <rect x="0" y="1530" width="600" height="720" fill="var(--base)" stroke="var(--base-stroke)" stroke-width="10"/>
+      <rect x="0" y="1500" width="600" height="30" fill="#9a9a9a"/>
+      <rect x="20" y="2250" width="560" height="150" fill="#cdbf9e"/>
+      <rect x="0" y="0" width="600" height="1500" fill="#faf6ec" stroke="var(--base-stroke)" stroke-width="8"/>
+      <line x1="0" y1="500" x2="600" y2="500" stroke="var(--base-stroke)" stroke-width="7"/>
+      <line x1="0" y1="1000" x2="600" y2="1000" stroke="var(--base-stroke)" stroke-width="7"/>
+      <text x="300" y="780" text-anchor="middle" font-size="76" fill="#9a7d3a" transform="rotate(-90 300 780)">corner shelf</text>
+
+      <rect x="620" y="2250" width="2930" height="150" fill="#cdbf9e"/>
+
+      <rect x="600" y="0" width="1000" height="2250" fill="#fbf8f1" stroke="var(--break-stroke)" stroke-width="12"/>
+      <rect x="600" y="0" width="70" height="2250" fill="var(--break)" stroke="var(--break-stroke)" stroke-width="8"/>
+      <rect x="1530" y="0" width="70" height="2250" fill="var(--break)" stroke="var(--break-stroke)" stroke-width="8"/>
+      <rect x="670" y="1485" width="860" height="30" fill="#9a9a9a"/>
+      <line x1="670" y1="700" x2="1530" y2="700" stroke="var(--break-stroke)" stroke-width="8"/>
+      <rect x="740" y="1305" width="150" height="180" fill="#dfe3e6" stroke="#9aa0a6" stroke-width="6"/>
+      <rect x="960" y="1265" width="190" height="220" fill="#d9dde0" stroke="#9aa0a6" stroke-width="6"/>
+      <rect x="1230" y="1345" width="210" height="140" fill="#dfe3e6" stroke="#9aa0a6" stroke-width="6"/>
+      <text x="1065" y="1075" text-anchor="middle" font-size="88" fill="#6f561f" font-weight="700">BREAKFAST BAR</text>
+      <text x="1065" y="1180" text-anchor="middle" font-size="72" fill="#6f561f">doors fold flat to sides</text>
+      <line x1="670" y1="1755" x2="1530" y2="1755" stroke="var(--break-stroke)" stroke-width="7"/>
+      <line x1="670" y1="2000" x2="1530" y2="2000" stroke="var(--break-stroke)" stroke-width="7"/>
+      <text x="1065" y="1900" text-anchor="middle" font-size="62" fill="#8a7a55">napkins · bowls · mugs</text>
+
+      <rect x="1600" y="425" width="950" height="1825" fill="var(--appliance)" stroke="var(--appliance-stroke)" stroke-width="12"/>
+      <line x1="2075" y1="425" x2="2075" y2="2250" stroke="var(--appliance-stroke)" stroke-width="8"/>
+      <line x1="2000" y1="720" x2="2000" y2="1120" stroke="var(--appliance-stroke)" stroke-width="14"/>
+      <line x1="2150" y1="720" x2="2150" y2="1120" stroke="var(--appliance-stroke)" stroke-width="14"/>
+      <text x="2075" y="1520" text-anchor="middle" font-size="105" fill="#3f474d" font-weight="700">FRIDGE</text>
+      <text x="2075" y="1640" text-anchor="middle" font-size="92" fill="#3f474d">950 &#215; 1825</text>
+      <rect x="1600" y="0" width="950" height="425" fill="var(--tall)" stroke="var(--tall-stroke)" stroke-width="12"/>
+      <text x="2075" y="250" text-anchor="middle" font-size="82" fill="#7a5e2a">over-fridge cabinet</text>
+
+      <rect x="2550" y="0" width="1000" height="2250" fill="var(--tall)" stroke="var(--tall-stroke)" stroke-width="12"/>
+      <g stroke="var(--tall-stroke)" stroke-width="7">
+        <line x1="2550" y1="430" x2="3550" y2="430"/><line x1="2550" y1="810" x2="3550" y2="810"/><line x1="2550" y1="1190" x2="3550" y2="1190"/>
+      </g>
+      <text x="3050" y="950" text-anchor="middle" font-size="90" fill="#7a5e2a" font-weight="600">LARDER · shelves</text>
+      <line x1="2550" y1="1550" x2="3550" y2="1550" stroke="var(--tall-stroke)" stroke-width="10"/>
+      <line x1="2550" y1="1900" x2="3550" y2="1900" stroke="var(--tall-stroke)" stroke-width="7"/>
+      <text x="3050" y="1740" text-anchor="middle" font-size="64" fill="#8a7a55">deep drawer — tins/jars</text>
+      <text x="3050" y="2110" text-anchor="middle" font-size="64" fill="#8a7a55">deep drawer</text>
+
+      <!-- width dims -->
+      <g stroke="var(--dim)" stroke-width="5" fill="var(--dim)">
+        <line x1="0" y1="2520" x2="3550" y2="2520"/>
+        <line x1="0" y1="2480" x2="0" y2="2560"/><line x1="600" y1="2480" x2="600" y2="2560"/>
+        <line x1="1600" y1="2480" x2="1600" y2="2560"/><line x1="2550" y1="2480" x2="2550" y2="2560"/><line x1="3550" y1="2480" x2="3550" y2="2560"/>
+      </g>
+      <g font-size="78" fill="#555" text-anchor="middle" font-weight="600">
+        <text x="300" y="2640">600</text><text x="1100" y="2640">1000</text><text x="2075" y="2640">950</text><text x="3050" y="2640">1000</text>
+      </g>
+      <text x="300" y="2750" text-anchor="middle" font-size="60" fill="#999">corner</text>
+
+      <g stroke="var(--dim)" stroke-width="6" fill="var(--dim)">
+        <line x1="-280" y1="0" x2="-280" y2="2400"/><line x1="-330" y1="0" x2="-230" y2="0"/><line x1="-330" y1="2400" x2="-230" y2="2400"/>
+      </g>
+      <text x="-410" y="1200" text-anchor="middle" font-size="125" font-weight="600" fill="#333" transform="rotate(-90 -410 1200)">2400</text>
+    </svg>
+  </div>
+
+  <!-- ============ 3D ISOMETRIC ============ -->
+  <div class="view">
+    <h2>3D view (isometric)</h2>
+    <p class="sub">Massing to scale. Oven tower anchors the left; breakfast bar, fridge and larder the right; base run and island between.</p>
+    <svg id="iso" viewBox="-3400 -1400 8300 6300" role="img" aria-label="Isometric 3D view"></svg>
+  </div>
+
+  <!-- ============ HANDLE DETAIL ============ -->
+  <div class="view">
+    <h2>Handle detail — back-top finger scoop</h2>
+    <p class="sub">Cross-section (side view) of a Fenix front. The face stays clean; the scoop is routed into the back-top edge and reached through the reveal gap above. Used on every drawer and door.</p>
+    <svg viewBox="0 0 800 580" role="img" aria-label="Back-top finger scoop cross-section">
+      <text x="70" y="558" font-size="18" fill="#999">&#8592; room side (front)</text>
+      <text x="600" y="558" font-size="18" fill="#999">wall side (back) &#8594;</text>
+
+      <rect x="160" y="50" width="440" height="55" fill="#cdbf9e" stroke="#b89968" stroke-width="2"/>
+      <text x="380" y="85" text-anchor="middle" font-size="17" fill="#7a6a45">drawer above / worktop</text>
+
+      <text x="505" y="136" font-size="15" fill="#9a9a9a">reveal gap</text>
+      <line x1="500" y1="131" x2="312" y2="158" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+      <path d="M190,155 L255,155 Q255,250 345,250 L345,505 L190,505 Z" fill="#ededed" stroke="#9a9a9a" stroke-width="2.5"/>
+      <line x1="190" y1="155" x2="190" y2="505" stroke="#3f6f6e" stroke-width="12"/>
+
+      <path d="M300,108 Q368,122 352,196 Q344,234 305,232 Q276,230 286,200" fill="#ecc7a6" stroke="#c89a78" stroke-width="2"/>
+
+      <text x="36" y="332" font-size="17" fill="#3f6f6e" font-weight="600">Fenix face</text>
+      <text x="36" y="354" font-size="14" fill="#777">clean, full height</text>
+      <line x1="150" y1="336" x2="190" y2="342" stroke="#3f6f6e" stroke-width="1.5"/>
+
+      <text x="430" y="206" font-size="16" fill="#555" font-weight="600">scoop routed into</text>
+      <text x="430" y="227" font-size="16" fill="#555" font-weight="600">the back-top edge</text>
+      <line x1="425" y1="216" x2="322" y2="226" stroke="#888" stroke-width="1.5"/>
+
+      <text x="430" y="300" font-size="14" fill="#a05a2c">core shows only in the</text>
+      <text x="430" y="320" font-size="14" fill="#a05a2c">scoop — hidden from front</text>
+      <line x1="425" y1="305" x2="306" y2="270" stroke="#c08050" stroke-width="1.5"/>
+
+      <text x="430" y="120" font-size="16" fill="#7a5a2a" font-weight="600">finger hooks in</text>
+      <text x="430" y="141" font-size="16" fill="#7a5a2a" font-weight="600">via the gap</text>
+      <line x1="425" y1="128" x2="345" y2="150" stroke="#a8884f" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+</div>
+
+<div class="grid">
+  <div class="card rec">
+    <h2>What changed</h2>
+    <ul class="tight">
+      <li><strong>Oven tower</strong> (two eye-level ovens) at the far left, against the side wall — anchors the run opposite the tall bank.</li>
+      <li><strong>Crockery roughly doubled</strong> — two cabinets now (cutlery/cups/glasses + plates/bowls/serving), ~1200mm total.</li>
+      <li><strong>Per-drawer contents</strong> labelled, and <strong>unit widths</strong> dimensioned on the plan and elevation.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>To weigh</h2>
+    <div class="flag"><strong>Left-wall door (D0-01):</strong> the oven tower sits in that corner — confirm the door position so there's standing room at the ovens and no swing clash.</div>
+    <div class="flag"><strong>Oven landing space:</strong> the hob sits right of the tower; a short run of worktop between them for hot trays is nice if you can spare it.</div>
+  </div>
+  <div class="card legend">
+    <h2>Legend</h2>
+    <ul>
+      <li><span class="sw" style="background:var(--base)"></span> Drawers / doors</li>
+      <li><span class="sw" style="background:var(--appliance)"></span> Appliances (ovens, DW, fridge)</li>
+      <li><span class="sw" style="background:var(--break)"></span> Breakfast bar</li>
+      <li><span class="sw" style="background:var(--tall)"></span> Larder</li>
+      <li><span class="sw" style="background:var(--island);border-style:dashed"></span> Island (TBC)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>To confirm</h2>
+    <ul class="tight">
+      <li>Left-wall door position</li>
+      <li>Right-wall length (&ge;3550) &amp; room depth</li>
+      <li>Is ~1200mm of crockery now enough, or push wider?</li>
+    </ul>
+  </div>
+</div>
+</div><!-- end tab-layout -->
+
+<div id="tab-materials" class="tab-panel">
+  <div class="bom-wrap">
+    <p class="bom-note"><strong>Scope &amp; basis:</strong> indicative material estimates (May 2026), <strong>excluding the island</strong>, fitting labour, and delivery. Some merchant prices are quoted ex-VAT — treat totals as ballpark. <strong>Fronts: Fenix chosen.</strong> Appliances now mostly firm (fridge freezer &amp; dishwasher already owned). Worktop: DIY microcement. Quantities from the current layout: 10 cabinets, 15 drawers.</p>
+
+    <table class="bom">
+      <caption>1 · Carcasses &amp; structure (birch ply)</caption>
+      <thead><tr><th>Item</th><th>Qty</th><th class="num">Unit £</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>18mm BB/BB birch ply — carcasses (6 base + 4 tall units)</td><td>10 sheets</td><td class="num">100–120</td><td class="num">1,000–1,200</td></tr>
+        <tr><td>6mm BB/BB birch ply — backs + drawer bases</td><td>6 sheets</td><td class="num">36–57</td><td class="num">220–340</td></tr>
+        <tr class="sub"><td colspan="3">Subtotal</td><td class="num">1,220–1,540</td></tr>
+      </tbody>
+    </table>
+
+    <table class="bom">
+      <caption>2 · Drawer boxes &amp; runners (15 drawers)</caption>
+      <thead><tr><th>Item</th><th>Qty</th><th class="num">Unit £</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>15mm BB/BB birch ply — drawer boxes</td><td>3 sheets</td><td class="num">75–100</td><td class="num">225–300</td></tr>
+        <tr><td>Blum Tandem + Blumotion runners, soft-close (560H, 500/550mm)</td><td>15 pairs</td><td class="num">27–34</td><td class="num">405–510</td></tr>
+        <tr><td>Blum locking devices (T51.1700, L+R)</td><td>15 sets</td><td class="num">1.80</td><td class="num">27</td></tr>
+        <tr><td>Drawer-front fixings</td><td>15</td><td class="num">3</td><td class="num">45</td></tr>
+        <tr class="sub"><td colspan="3">Subtotal</td><td class="num">700–880</td></tr>
+      </tbody>
+    </table>
+
+    <table class="bom">
+      <caption>3 · Fronts — 18mm (material to choose)</caption>
+      <thead><tr><th>Material option</th><th>Qty</th><th class="num">£/sheet</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>Birch (clean face)</td><td>6 sheets</td><td class="num">100–140</td><td class="num">600–840</td></tr>
+        <tr><td>Oak veneer</td><td>6 sheets</td><td class="num">120–180</td><td class="num">720–1,080</td></tr>
+        <tr><td>Walnut veneer</td><td>6 sheets</td><td class="num">200–350</td><td class="num">1,200–2,100</td></tr>
+        <tr class="sub"><td><strong>Fenix-faced — CHOSEN</strong></td><td>6 sheets</td><td class="num">200–300</td><td class="num">1,200–1,800</td></tr>
+      </tbody>
+    </table>
+    <p class="bom-note">Covers all drawer + door fronts, visible end panels and plinths (~10 m²). <strong>Fenix has no ply edge to show, so every cut edge needs matching Fenix edge-banding</strong> (allowance added under consumables). Handles: a <strong>DIY back-top finger scoop</strong> routed into the <em>back</em> of each front keeps the Fenix face clean — essentially free. (A front-face chamfer would expose the core, so it's the back scoop — or a clip-on aluminium J-pull — rather than a cut chamfer.)</p>
+
+    <table class="bom">
+      <caption>4 · Door &amp; corner hardware</caption>
+      <thead><tr><th>Item</th><th>Qty</th><th class="num">Unit £</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>Blum concealed hinges, soft-close</td><td>~14</td><td class="num">7–10</td><td class="num">98–140</td></tr>
+        <tr><td>Bi-fold door hardware (breakfast bar)</td><td>1 set</td><td class="num">60–120</td><td class="num">60–120</td></tr>
+        <tr><td>Magic-corner pull-out kit</td><td>1</td><td class="num">120–250</td><td class="num">120–250</td></tr>
+        <tr><td>Fridge surround / over-panel fixings</td><td>1</td><td class="num">20–40</td><td class="num">20–40</td></tr>
+        <tr class="sub"><td colspan="3">Subtotal</td><td class="num">300–550</td></tr>
+      </tbody>
+    </table>
+
+    <table class="bom">
+      <caption>5 · Finish &amp; consumables</caption>
+      <thead><tr><th>Item</th><th>Qty</th><th class="num">Unit £</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>Osmo Polyx-Oil 3032 Clear Satin — birch carcasses/interiors/edges (2.5L)</td><td>1</td><td class="num">80–110</td><td class="num">80–110</td></tr>
+        <tr><td>Fenix edge-banding (matching tape, all fronts)</td><td>—</td><td class="num">120–250</td><td class="num">120–250</td></tr>
+        <tr><td>Screws, glue, confirmats, sundries</td><td>—</td><td class="num">80–120</td><td class="num">80–120</td></tr>
+        <tr class="sub"><td colspan="3">Subtotal</td><td class="num">280–480</td></tr>
+      </tbody>
+    </table>
+
+    <table class="bom">
+      <caption>Cabinetry build — subtotal</caption>
+      <thead><tr><th>Group</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>Carcasses &amp; structure (1)</td><td class="num">1,220–1,540</td></tr>
+        <tr><td>Drawer boxes &amp; runners (2)</td><td class="num">700–880</td></tr>
+        <tr><td>Door &amp; corner hardware (4)</td><td class="num">300–550</td></tr>
+        <tr><td>Finish &amp; consumables (5)</td><td class="num">280–480</td></tr>
+        <tr class="sub"><td>Build excl. fronts</td><td class="num">2,500–3,450</td></tr>
+        <tr><td>+ Fenix fronts (3)</td><td class="num">1,200–1,800</td></tr>
+        <tr class="grand"><td>Cabinetry build total (Fenix fronts)</td><td class="num">≈ 3,700–5,250</td></tr>
+      </tbody>
+    </table>
+    <p class="bom-note">Handles are a DIY back-top finger scoop (routed) — no added hardware cost, just router work and a little Fenix edge tape (already in consumables).</p>
+
+    <table class="bom">
+      <caption>6 · Appliances (mostly firm)</caption>
+      <thead><tr><th>Item</th><th>Qty</th><th class="num">Each £</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>Oven — mid-range (one a combi-microwave)</td><td>2</td><td class="num">600–800</td><td class="num">1,200–1,600</td></tr>
+        <tr><td>Hob with integrated extractor <em>(solves the extractor)</em></td><td>1</td><td class="num">1,500</td><td class="num">1,500</td></tr>
+        <tr><td>Boiling-water tap (e.g. Quooker)</td><td>1</td><td class="num">3,000</td><td class="num">3,000</td></tr>
+        <tr><td>Sink</td><td>1</td><td class="num">450</td><td class="num">450</td></tr>
+        <tr><td>Fridge freezer <em>— already owned</em></td><td>1</td><td class="num">—</td><td class="num">0</td></tr>
+        <tr><td>Dishwasher <em>— already owned</em></td><td>1</td><td class="num">—</td><td class="num">0</td></tr>
+        <tr class="sub"><td colspan="3">Subtotal</td><td class="num">6,150–6,550</td></tr>
+      </tbody>
+    </table>
+
+    <table class="bom">
+      <caption>7 · Worktop — DIY microcement</caption>
+      <thead><tr><th>Item</th><th>Qty</th><th class="num">£</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>MR-MDF / ply substrate (~3 m²)</td><td>1 sheet</td><td class="num">40–70</td><td class="num">40–70</td></tr>
+        <tr><td>Microcement system — primer, basecoat, microcement, sealer</td><td>~3 m²</td><td class="num">—</td><td class="num">200–350</td></tr>
+        <tr><td>Trowels, rollers, sundries</td><td>—</td><td class="num">—</td><td class="num">50–130</td></tr>
+        <tr class="sub"><td colspan="3">Subtotal (materials; labour is your own)</td><td class="num">300–550</td></tr>
+      </tbody>
+    </table>
+    <p class="bom-note">Microcement is labour-intensive and unforgiving until you've got the feel — practise on offcuts first, and seal thoroughly (it's a kitchen worktop). Worth a dedicated food-safe sealer.</p>
+
+    <table class="bom">
+      <caption>Grand total (indicative)</caption>
+      <thead><tr><th>Group</th><th class="num">Line £</th></tr></thead>
+      <tbody>
+        <tr><td>Cabinetry build (Fenix fronts)</td><td class="num">3,700–5,250</td></tr>
+        <tr><td>Appliances (fridge/DW owned)</td><td class="num">6,150–6,550</td></tr>
+        <tr><td>Worktop (DIY microcement)</td><td class="num">300–550</td></tr>
+        <tr class="grand"><td>Total — excl. island, labour, delivery</td><td class="num">≈ 10,150–12,350</td></tr>
+      </tbody>
+    </table>
+    <p class="bom-note">Much tighter now your choices are in. The biggest single line is the <strong>£3,000 boiling-water tap</strong> — nearly half the appliance spend. Handles are a DIY back-top scoop, so nothing more to add.</p>
+  </div>
+</div>
+
+<footer>Drawing reference: Studio Saar Sketchbook 05 (01.05.2026). Schematic, to approximate scale, for layout decisions — not a fabrication drawing.</footer>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg", svg=document.getElementById("iso");
+  var c=Math.cos(Math.PI/6), s=Math.sin(Math.PI/6);
+  function P(x,y,z){ return [(x-y)*c, (x+y)*s - z]; }
+  function poly(pts, fill){
+    var el=document.createElementNS(NS,"polygon");
+    el.setAttribute("points", pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" "));
+    el.setAttribute("fill", fill); el.setAttribute("stroke","#5a4a2a");
+    el.setAttribute("stroke-width","6"); el.setAttribute("stroke-linejoin","round");
+    svg.appendChild(el);
+  }
+  function box(x,y,z,w,d,h,cols){
+    var c100=P(x+w,y,z),c110=P(x+w,y+d,z),c010=P(x,y+d,z);
+    var c001=P(x,y,z+h),c101=P(x+w,y,z+h),c111=P(x+w,y+d,z+h),c011=P(x,y+d,z+h);
+    poly([c100,c110,c111,c101],cols[1]);
+    poly([c010,c110,c111,c011],cols[2]);
+    poly([c001,c101,c111,c011],cols[0]);
+  }
+  function label(x,y,z,text,size,fill){
+    var p=P(x,y,z), el=document.createElementNS(NS,"text");
+    el.setAttribute("x",p[0].toFixed(1)); el.setAttribute("y",p[1].toFixed(1));
+    el.setAttribute("text-anchor","middle"); el.setAttribute("font-size",size||190);
+    el.setAttribute("font-weight","600"); el.setAttribute("fill",fill||"#3a3a3a");
+    el.textContent=text; svg.appendChild(el);
+  }
+  (function(){
+    var f=[P(0,0,0),P(5210,0,0),P(5210,3550,0),P(0,3550,0)];
+    var el=document.createElementNS(NS,"polygon");
+    el.setAttribute("points",f.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" "));
+    el.setAttribute("fill","#f3efe6"); el.setAttribute("stroke","#d8d2c4"); el.setAttribute("stroke-width","6");
+    svg.appendChild(el);
+  })();
+  box(0,-80,0,5210,80,2400,["#ededed","#e2e2e2","#e8e8e8"]);
+  box(-80,0,0,80,3550,2400,["#ededed","#e8e8e8","#e2e2e2"]);
+  box(5210,0,0,80,3550,2400,["#ededed","#e0e0e0","#e6e6e6"]);
+  box(900,-82,1000,2500,4,1080,["#dcebf8","#cfe2f4","#d6e7f6"]);
+
+  var BASE=["#f0e1c1","#c7ae7e","#d9c399"];
+  var TALL=["#e3c690","#bd9a59","#cdaa6b"];
+  var BRK =["#e7d4a6","#c6a866","#d6bd80"];
+  var FRG =["#dde1e5","#b2b9bf","#c5cbd0"];
+  var OVN =["#d3d8db","#aab1b6","#bdc3c8"];
+  var ISL =["#f3ecdd","#cabfa4","#ddd1ba"];
+  var boxes=[
+    {x:0,y:0,z:0,w:600,d:600,h:2400,c:OVN},
+    {x:600,y:0,z:0,w:4010,d:600,h:900,c:BASE},
+    {x:4610,y:0,z:0,w:600,d:600,h:900,c:BASE},
+    {x:4610,y:600,z:0,w:600,d:1000,h:2400,c:BRK},
+    {x:4480,y:1600,z:0,w:730,d:950,h:1825,c:FRG},
+    {x:4610,y:2550,z:0,w:600,d:1000,h:2400,c:TALL},
+    {x:1300,y:1700,z:0,w:1600,d:1000,h:900,c:ISL}
+  ];
+  boxes.sort(function(a,b){ return (a.x+a.w/2+a.y+a.d/2)-(b.x+b.w/2+b.y+b.d/2); });
+  boxes.forEach(function(b){ box(b.x,b.y,b.z,b.w,b.d,b.h,b.c); });
+
+  label(300,300,2500,"Ovens",175,"#41484d");
+  label(2600,300,1050,"Base run",185,"#6b5a30");
+  label(2100,2200,1050,"Island",185,"#7a7160");
+  label(4910,1100,2500,"Breakfast bar",170,"#6f561f");
+  label(4910,2075,2050,"FRIDGE",195,"#3f474d");
+  label(4910,3050,2550,"Larder",185,"#6b5320");
+  label(2605,-80,2600,"↑ GARDEN",200,"#4a7a3a");
+})();
+(function(){
+  var btns=document.querySelectorAll('.tab-btn');
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+    b.classList.add('active');
+    document.getElementById('tab-'+b.getAttribute('data-tab')).classList.add('active');
+  }); });
+})();
+</script>
+</body>
+</html>
